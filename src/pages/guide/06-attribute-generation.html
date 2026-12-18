@@ -1,0 +1,18 @@
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="选择一种属性生成方式" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">选择一种属性生成方式</h2>
+      <p class="guide-lead">按照 KP 同意的方法填写八项属性。下面的工具只提供示例或随机结果，不会创建或收集你的角色卡。</p>
+      <div class="guide-method-tabs" role="group" aria-label="属性生成方式"><button type="button" id="guideFixedMethod" class="guide-method selected" aria-pressed="true">固定数组 · 推荐</button><button type="button" id="guideDiceMethod" class="guide-method" aria-pressed="false">普通掷骰</button></div>
+      <div id="guideFixedPanel">
+        <p>把这八个数值分配给八项属性，每个数字只使用一次（重复数字各有对应份数）。总和为 460。</p>
+        <div class="guide-number-pool" aria-label="固定数组数值"><span>40</span><span>50</span><span>50</span><span>50</span><span>60</span><span>60</span><span>70</span><span>80</span></div>
+        <label class="guide-select-label">参考分配 <select id="guidePreset"><option value="investigation">调查研究型</option><option value="social">沟通社交型</option><option value="practical">机敏实务型</option></select></label>
+        <div id="guideFixedValues" class="guide-dice-grid"></div>
+        <p class="fine">这是分配示例，不是职业限定。年龄修正还没有应用。</p>
+      </div>
+      <div id="guideDicePanel" hidden>
+        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。<br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。</p>
+        <button id="guideRollAttributes" type="button" class="primary">掷一组属性</button><div id="guideDiceValues" class="guide-dice-grid" aria-live="polite"></div>
+        <p class="fine">按掷出的对应属性填写；是否允许交换或重掷由 KP 决定，不要为了好数值无限重掷。</p>
+      </div>
+      <div class="guide-tip"><b>去角色卡填写：</b>按照团的规则输入八项原始属性，接下来进行年龄修正。固定数组与标准职业/兴趣点分配的组合需得到 KP 认可；完整快速车卡法的技能分配规则不同。</div>
+    </article>

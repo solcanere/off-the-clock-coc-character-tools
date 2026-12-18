@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- Generated from src/layout.html by scripts/build.py; edit src/ instead. -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>非营业时间 · COC 角色卡整合指南</title>
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/png.css">
+  <link rel="stylesheet" href="./assets/css/growth.css">
+  <link rel="stylesheet" href="./assets/css/guide.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#home"><span class="mark">✦</span><span>非营业时间 <small>COC 角色卡工作台</small></span></a><nav><a href="#guide">车卡指南</a><a href="#import">导入 Discord</a><a href="#growth">成长回传</a></nav></header>
+<main>
+<section id="home" class="view">
+<div class="hero"><div class="eyebrow">CALL OF CTHULHU · 7TH EDITION</div><h1>调查员的<br>角色卡工作台</h1><p>从 Cthulhu Craft 车卡，到 Discord 跑团，再到模组结束后的成长记录。让一张角色卡贯穿整个故事。</p></div>
+<div class="routes"><a class="route" href="#guide"><div class="step-label">01 <span class="muted">可使用</span></div><h2>车卡指南</h2><p>从零开始创建调查员</p><span class="route-link">开始车卡</span></a><a class="route featured" href="#import"><div class="step-label">02 <span class="ready">可使用</span></div><h2>导入 Discord</h2><p>校验 JSON、编辑角色卡、保存图片，生成 HKTRPG 指令。</p><span class="route-link">开始导入</span></a><a class="route" href="#growth"><div class="step-label">03 <span class="ready">可使用</span></div><h2>成长数据回传</h2><p>将跑团后的角色数据恢复为 Cthulhu Craft JSON</p><span class="route-link">开始回传</span></a></div>
+<div class="privacy"><span>◇</span> 所有角色资料仅在浏览器内处理，不上传角色资料、不保留。</div>
+</section>
+<section id="guide" class="view" hidden>
+  <a class="back" href="#home">返回工作台</a>
+  <div class="eyebrow">STEP 01 · CHARACTER CREATION</div>
+  <h1 class="page-title guide-title">第一次车卡</h1>
+  <p class="intro guide-intro">和角色卡一起打开这个指南。一次只做一件事，不需要先读完规则书。 <a class="guide-inline-link" href="https://www.cthulhuclub.com/charSheetGenerator/" target="_blank" rel="noopener noreferrer">打开车卡工具（外部网页）</a></p>
+  <div class="guide-toolbar" aria-label="指南进度">
+    <div class="guide-progress-meta"><span id="guideCount" class="guide-count" aria-live="polite"></span><label class="guide-jump-label" for="guideJump">跳转至 <select id="guideJump"></select></label></div>
+    <div id="guideProgress" class="guide-progress" role="progressbar" aria-label="车卡指南进度" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><div id="guideProgressBar"></div></div>
+  </div>
+  <div id="guideDeck" class="guide-deck">
+    <article class="guide-slide" data-chapter="了解跑团" data-short="第一次跑团，你需要做什么？">
+      <div class="guide-chapter">了解跑团</div><h2 tabindex="-1">第一次跑团，你需要做什么？</h2>
+      <p class="guide-lead">你扮演一位调查员。KP 描述你遇到的世界，你决定角色如何行动，KP 再告诉你结果。你不需要表演得像演员，也不用自己编出谜底。</p>
+      <div class="guide-term-pair"><div><strong>PL · 玩家</strong><p>描述角色想做什么、说什么、怎么想。</p></div><div><strong>KP · 守秘人</strong><p>描述环境、扮演其他人物，并在需要时要求检定。</p></div></div>
+      <div class="guide-example"><div class="guide-small">独立练习场景（不是任何模组的剧情）</div><p><b>KP：</b>社区活动室快关门了，桌上留着一本无人认领的蓝色笔记本。管理员正在门口整理钥匙。</p><p><b>PL：</b>我想问管理员刚才有没有见过笔记本的主人。</p><p><b>KP：</b>他记得一位戴帽子的客人，也许你可以继续追问。</p></div>
+      <p>第一人称「我翻看笔记本」与第三人称「她翻看笔记本」都可以。文字团同样适用。</p>
+      <div class="guide-action"><strong>换一个行动试试</strong><div class="guide-choice-buttons"><button type="button" class="secondary guide-practice" data-action="look">看看封面</button><button type="button" class="secondary guide-practice" data-action="ask">询问管理员</button><button type="button" class="secondary guide-practice" data-action="leave">先不碰它</button></div><p id="guidePracticeReply" class="guide-practice-reply" aria-live="polite" hidden></p></div>
+    </article>
+    <article class="guide-slide" data-chapter="了解跑团" data-short="先问 KP，再车卡" hidden>
+      <div class="guide-chapter">了解跑团</div><h2 tabindex="-1">先问 KP，再车卡</h2>
+      <p class="guide-lead">你还不知道角色会遇到什么，所以先问几件不涉及剧情答案的事。这样比盲目加点更有用。</p>
+      <div class="guide-questions"><div><b>01 · 故事在哪发生？</b><p>年代、地区、语言、调查员是否彼此认识。</p></div><div><b>02 · 什么人适合加入？</b><p>适合的职业、背景、调查动机，以及不适合的设定。</p></div><div><b>03 · 哪些能力值得准备？</b><p>推荐技能、车卡方式、技能上限或其他房规。</p></div><div><b>04 · 其他玩家准备了什么？</b><p>问大致职业和擅长方向即可，互补但不必完全避免重合。</p></div></div>
+      <div class="guide-example"><p id="guideKPMessage">我是第一次跑 COC，想先车一张适合这个模组的卡。可以在不剧透的情况下告诉我年代和地点、推荐的职业/背景、特别有用的技能，以及车卡方式、技能上限和其他房规吗？如果有其他 PL，也想大致了解大家的角色方向。</p><button type="button" id="guideCopyKP" class="secondary">复制这段话</button> <span id="guideCopyFeedback" class="fine" role="status"></span></div>
+      <div class="guide-tip">如果 KP 已经提供了招募帖或导入设定，先读它。之后所有规则示范都以你们团的约定为准。</div>
+    </article>
+    <article class="guide-slide" data-chapter="塑造调查员" data-short="选一个容易开始的职业" hidden>
+      <div class="guide-chapter">塑造调查员</div><h2 tabindex="-1">选一个容易开始的职业</h2>
+      <p class="guide-lead">职业帮你决定角色平时会做什么，以及为什么有机会接触调查。以下是灵感，不是固定职业技能表。</p>
+      <div class="guide-occupation-grid">
+        <div class="guide-occupation"><h3>私家侦探</h3><p>擅长寻找线索、访谈和推理；有人委托就很自然地进入剧情。</p><span>侦查 · 心理学 · 图书馆使用</span></div>
+        <div class="guide-occupation"><h3>好奇的学生</h3><p>兴趣广、愿意学，可以是本地学生、实习生或来访者。好奇心本身就是动力。</p><span>图书馆使用 · 学科知识 · 聆听</span></div>
+        <div class="guide-occupation"><h3>记者 / 摄影记者</h3><p>善于与陌生人交谈、搜集证词，追着一条新闻走。</p><span>说服 · 心理学 · 摄影</span></div>
+        <div class="guide-occupation"><h3>护士 / 医护人员</h3><p>更关心人的安危，能够观察异常、照顾队友，带来不同的视角。</p><span>急救 · 医学相关知识 · 聆听</span></div>
+      </div>
+      <details class="guide-detail"><summary>哪些设定对新手反而比较难？</summary><p>完全不愿参与调查的人、拒绝跟任何人合作的独行者、无条件用暴力解决问题的人，或事事都要成为最强专家的角色。不是不能玩，而是它们要求更多与 KP、其他玩家的协调。一个可以害怕、可以怀疑，但最后愿意行动的普通人通常很好玩。</p></details>
+      <div class="guide-tip"><b>去角色卡填写：</b>选择符合模组时代、地点的职业，写下职业名称；确定职业规则或请 KP 批准自定义职业。</div>
+    </article>
+    <article class="guide-slide" data-chapter="塑造调查员" data-short="让角色有一个行动理由" hidden>
+      <div class="guide-chapter">塑造调查员</div><h2 tabindex="-1">让角色有一个行动理由</h2>
+      <p class="guide-lead">你不需要写十年的人生史。先回答三个问题，足够让角色在第一幕开始行动。</p>
+      <div class="guide-questions">
+        <div><b>底色 · 我是怎样的人？</b><p>选一两个特点：重视证据、热心、谨慎、嘴硬心软、好奇、可靠。</p></div>
+        <div><b>动机 · 我为什么调查？</b><p>工作职责、重要的人、好奇心、承诺、想弄清某件事。要有足够理由继续走下去。</p></div>
+        <div><b>联系 · 我为什么在这里？</b><p>和 KP 提供的开场背景连接起来：受邀、住在附近、认识一位当事人、负责相关工作。</p></div>
+      </div>
+      <div class="guide-example"><div class="guide-small">两句话就足够</div><p>「一位习惯用证据解决问题的社区记者。她接受了熟人的求助，因为不希望一件小事无声无息地被忘记。」</p></div>
+      <div class="guide-tip">填写姓名、性别（按角色设定）、出生地、居住地及年龄。第一次车卡推荐成年角色（20–39 岁），年龄规则较简单，且职业经历容易解释。具体年龄仍按模组要求。</div>
+    </article>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="认识八项基础属性" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">认识八项基础属性</h2>
+      <p class="guide-lead">属性是未经专门训练的身体、认知和心理能力。不要急着最优化，想想这个角色更擅长什么。</p>
+      <div class="guide-attr-grid">
+        <div><b>STR 力量</b><span>搬重物、施力。</span></div><div><b>CON 体质</b><span>抵抗伤害、疲劳，关系到 HP。</span></div>
+        <div><b>SIZ 体型</b><span>身体大小和质量，关系到 HP、体格。</span></div><div><b>DEX 敏捷</b><span>行动灵活、反应及时，影响闪避。</span></div>
+        <div><b>APP 外貌</b><span>整体外在魅力、给人的印象，不是人格好坏。</span></div><div><b>INT 智力</b><span>理解、推理、联想，决定兴趣技能点。</span></div>
+        <div><b>EDU 教育</b><span>积累的知识和经验，未必来自学校。</span></div><div><b>POW 意志</b><span>精神韧性与意志，决定初始 SAN 和 MP。</span></div>
+      </div>
+      <div class="guide-tip"><b>新手提示：</b>一般调查向人物可以优先考虑 INT、EDU 和 POW，再根据职业选择 DEX、APP 等。没有哪一个属性是所有角色都必须很高的。</div>
+    </article>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="选择一种属性生成方式" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">选择一种属性生成方式</h2>
+      <p class="guide-lead">按照 KP 同意的方法填写八项属性。下面的工具只提供示例或随机结果，不会创建或收集你的角色卡。</p>
+      <div class="guide-method-tabs" role="group" aria-label="属性生成方式"><button type="button" id="guideFixedMethod" class="guide-method selected" aria-pressed="true">固定数组 · 推荐</button><button type="button" id="guideDiceMethod" class="guide-method" aria-pressed="false">普通掷骰</button></div>
+      <div id="guideFixedPanel">
+        <p>把这八个数值分配给八项属性，每个数字只使用一次（重复数字各有对应份数）。总和为 460。</p>
+        <div class="guide-number-pool" aria-label="固定数组数值"><span>40</span><span>50</span><span>50</span><span>50</span><span>60</span><span>60</span><span>70</span><span>80</span></div>
+        <label class="guide-select-label">参考分配 <select id="guidePreset"><option value="investigation">调查研究型</option><option value="social">沟通社交型</option><option value="practical">机敏实务型</option></select></label>
+        <div id="guideFixedValues" class="guide-dice-grid"></div>
+        <p class="fine">这是分配示例，不是职业限定。年龄修正还没有应用。</p>
+      </div>
+      <div id="guideDicePanel" hidden>
+        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。<br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。</p>
+        <button id="guideRollAttributes" type="button" class="primary">掷一组属性</button><div id="guideDiceValues" class="guide-dice-grid" aria-live="polite"></div>
+        <p class="fine">按掷出的对应属性填写；是否允许交换或重掷由 KP 决定，不要为了好数值无限重掷。</p>
+      </div>
+      <div class="guide-tip"><b>去角色卡填写：</b>按照团的规则输入八项原始属性，接下来进行年龄修正。固定数组与标准职业/兴趣点分配的组合需得到 KP 认可；完整快速车卡法的技能分配规则不同。</div>
+    </article>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="年龄修正：通常只做一次检定" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">年龄修正：通常只做一次检定</h2>
+      <p class="guide-lead">标准七版中，20–39 岁的调查员车卡时有一次 EDU 提升机会。不需要修改其他基本属性。</p>
+      <div class="guide-example"><div class="guide-small">示范 · 角色 EDU 60</div><div class="guide-steps-mini"><div><b>1</b><span>掷 1D100</span></div><div><b>2</b><span>结果大于 60 才成功</span></div><div><b>3</b><span>成功则加 1D10，最高 99</span></div></div><p>例如掷出 74，再掷 6，EDU 就由 60 变成 66。如果掷出 42，保持 60。</p></div>
+      <details class="guide-detail"><summary>如果角色不是 20–39 岁呢？</summary><p>15–19 岁：STR 与 SIZ 合计扣 5（自行分配），EDU 另扣 5；幸运掷两次取较高的一次。</p><div class="skill-scroll"><table><thead><tr><th>年龄</th><th>STR/CON/DEX 合计减值</th><th>APP</th><th>EDU 提升次数</th><th>MOV 减值</th></tr></thead><tbody><tr><td>40–49</td><td>5</td><td>−5</td><td>2</td><td>1</td></tr><tr><td>50–59</td><td>10</td><td>−10</td><td>3</td><td>2</td></tr><tr><td>60–69</td><td>20</td><td>−15</td><td>4</td><td>3</td></tr><tr><td>70–79</td><td>40</td><td>−20</td><td>4</td><td>4</td></tr><tr><td>80–89</td><td>80</td><td>−25</td><td>4</td><td>5</td></tr></tbody></table></div><p class="fine">每次 EDU 提升以当时的 EDU 为准。特殊年龄、低属性和房规请咨询 KP。</p></details>
+      <div class="guide-tip"><b>去角色卡填写：</b>完成年龄相关的调整后，才计算职业点、衍生属性等。如果角色卡工具已经执行了修正，不要重复应用。</div>
+    </article>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="计算 HP、SAN、MP 和幸运" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">计算 HP、SAN、MP 和幸运</h2>
+      <p class="guide-lead">角色卡通常会自动计算这些数据。第一次只需要知道它们代表什么，并核对初始值。</p>
+      <div class="guide-stat-table"><div><b>HP · 生命值</b><span>（CON + SIZ）÷ 10，向下取整</span></div><div><b>SAN · 理智</b><span>初始值 = POW；最大值 = 99 − 克苏鲁神话</span></div><div><b>MP · 魔法值</b><span>POW ÷ 5，向下取整</span></div><div><b>LUCK · 幸运</b><span>3D6 × 5（15–19 岁按前页规则）</span></div></div>
+      <div class="guide-example"><p>例如 CON 60、SIZ 50、POW 60，初始 HP = 11、SAN = 60、MP = 12。通常新调查员的克苏鲁神话为 0，因此最大 SAN = 99。</p><button id="guideLuckRoll" type="button" class="secondary">掷一次幸运</button> <strong id="guideLuckResult" aria-live="polite"></strong></div>
+      <details class="guide-detail"><summary>其他几个数值有什么用？</summary><p>DB（伤害加值）和 Build（体格）由 STR + SIZ 查表；MOV（移动率）通常由 STR、DEX 和 SIZ 比较后再做年龄修正；闪避基础 = DEX 的一半，母语基础 = EDU。角色卡能自动计算时直接核对，不必手算。</p></details>
+      <div class="guide-tip">幸运、HP、SAN 在跑团时可能变化；现在填写的只是起始状态。半值和五分之一值按向下取整计算，通常无需手动填。</div>
+    </article>
+    <article class="guide-slide" data-chapter="分配技能" data-short="先理解技能数值" hidden>
+      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">先理解技能数值</h2>
+      <p class="guide-lead">技能是你的角色学过、做过的事情。普通检定中，数值越高，成功的机会通常越大。</p>
+      <div class="guide-example"><div class="guide-small">侦查 60 的普通检定</div><div class="guide-check-bar"><span class="good-range">01–60 成功</span><span class="fail-range">61–100 失败</span></div><p>KP 要求掷 1D100。普通成功需要掷出不高于 60 的结果。困难成功阈值为 30，极难成功阈值为 12。</p><button type="button" id="guideRollSkill" class="secondary">试掷一次 D100</button><p id="guideSkillResult" class="guide-practice-reply" aria-live="polite" hidden></p></div>
+      <div class="guide-tip">不用每次做动作都掷骰。KP 认为结果不确定、需要检定时才掷。失败也可能让故事产生新变化，不代表玩家做错了。</div>
+      <details class="guide-detail"><summary>那为什么技能都已经有数字？</summary><p>基础值代表普通人未特意训练时具有的能力。例如侦查的基础值常为 25。你分配的职业点与兴趣点会叠加在基础值上，不是从零开始。</p></details>
+    </article>
+    <article class="guide-slide" data-chapter="分配技能" data-short="确定职业技能和预算" hidden>
+      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">确定职业技能和预算</h2>
+      <p class="guide-lead">你不需要在整张技能表里随意挑。先查你选的职业规定的职业技能与点数公式；不确定就问 KP。</p>
+      <div class="guide-questions"><div><b>找到职业技能</b><p>标准职业通常有八项技能，其中可能有任选项或专业化选项。按职业要求选定并在卡上标记。</p></div><div><b>找到点数公式</b><p>不同职业可能使用 EDU × 4，或者 EDU × 2 加另一个属性 × 2。不能随意挑一个最高的公式。</p></div><div><b>预留信用评级</b><p>它属于职业技能预算；按该职业规定的信用评级范围分配。</p></div></div>
+      <div class="guide-example"><div class="guide-small">预算计算示范</div><p>假设某职业的公式是 EDU × 2 + DEX × 2，你完成年龄修正后的 EDU 为 60、DEX 为 70，那么职业点数为 <b>260</b>。</p></div>
+      <div class="guide-tip"><b>去角色卡填写：</b>先输入/确认职业点数预算和职业技能，之后才分配。不同模组或 KP 可能允许自定义，总是优先使用他们的规则。</div>
+    </article>
+    <article class="guide-slide" data-chapter="分配技能" data-short="把职业点用在真正需要的地方" hidden>
+      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">把职业点用在真正需要的地方</h2>
+      <p class="guide-lead">优先做一两个可靠的强项，再用剩余点数支持职业和模组需要。没有必要让每个职业技能均分。</p>
+      <div class="guide-example"><div class="guide-small">加点示范（非完整职业配点）</div><div class="skill-scroll"><table><thead><tr><th>技能</th><th>基础</th><th>职业加点</th><th>当前总值</th></tr></thead><tbody><tr><td>侦查</td><td>25</td><td>+45</td><td><b>70</b></td></tr><tr><td>图书馆使用</td><td>20</td><td>+35</td><td><b>55</b></td></tr><tr><td>心理学</td><td>10</td><td>+40</td><td><b>50</b></td></tr></tbody></table></div><p>共花费 120 职业点。角色卡上的职业加点栏应填写 45、35、40，而不是 70、55、50。</p></div>
+      <div class="guide-tip">一个实用的目标是让最常用的技能达到约 60–70，再给几个次要技能约 40–55。这只是新手建议，不是规则上限；若 KP 有技能上限，按房规来。</div>
+      <details class="guide-detail"><summary>如果 KP 要求使用完整的 Quick-Fire 快速车卡法</summary><p>它与标准预算法不同：职业技能加信用评级共九个项目直接分配 70、60、60、50、50、50、40、40、40 的最终值；信用评级如受职业范围限制，请按 KP 指导调整。再让四个非职业技能各增加 20。不要同时使用标准职业/兴趣预算法；第二步若出现预算差异，可核对后继续。</p></details>
+    </article>
+    <article class="guide-slide" data-chapter="分配技能" data-short="用兴趣点补足角色" hidden>
+      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">用兴趣点补足角色</h2>
+      <p class="guide-lead">标准加点法中，兴趣点预算是 INT × 2。可用于职业技能，也可用于爱好、成长经历带来的其他能力。</p>
+      <div class="guide-occupation-grid">
+        <div class="guide-occupation"><h3>获取线索</h3><p>侦查、聆听、图书馆使用。适合多数调查型模组。</p></div>
+        <div class="guide-occupation"><h3>与人交流</h3><p>心理学；说服、取悦、话术或恐吓择一两个符合角色的。</p></div>
+        <div class="guide-occupation"><h3>应对危险</h3><p>急救、闪避、潜行。角色未必需要擅长战斗，撤退也很重要。</p></div>
+        <div class="guide-occupation"><h3>角色特长</h3><p>语言、研究、驾驶、技艺等，听取 KP 建议并考虑时代和职业。</p></div>
+      </div>
+      <div class="guide-example"><div class="guide-small">INT 70 的例子</div><p>兴趣点一共 140。例如职业已经给了很高的侦查，可以为聆听加 35、急救加 30、闪避加 25、说服加 30、潜行加 20，正好用完 140（按基础值和团规调整）。</p></div>
+      <div class="guide-tip"><b>去角色卡填写：</b>分配完兴趣技能预算，检查两个预算没有超支。新调查员通常不向克苏鲁神话加点；成长栏初始为 0，除非 KP 特别允许。</div>
+    </article>
+    <article class="guide-slide" data-chapter="完善角色卡" data-short="信用评级与随身物品" hidden>
+      <div class="guide-chapter">完善角色卡</div><h2 tabindex="-1">信用评级与随身物品</h2>
+      <p class="guide-lead">现在考虑的是调查员的日常生活，而不是去商店买齐所有装备。</p>
+      <div class="guide-questions"><div><b>信用评级 · 社会与经济状况</b><p>在职业允许范围内选择。它不仅代表收入，也涉及生活水平和他人在社会场合的看法。现金、可支配额度与资产按时代和信用评级核算。</p></div><div><b>随身物品 · 只记有用的</b><p>例如记事本、笔、身份或工作证明、个人工作用品。考虑符合年代的交通、通讯工具。</p></div><div><b>特殊物品 · 先问 KP</b><p>涉及稀有物品、特殊权限或战斗装备的设定，需要符合职业、背景、时代与模组规则。</p></div></div>
+      <div class="guide-tip"><b>去角色卡填写：</b>按信用评级和团规填写资产、现金及消费水平。普通生活用品无需列成年表；不确定的价格或装备先留待 KP 确认。</div>
+    </article>
+    <article class="guide-slide" data-chapter="完善角色卡" data-short="背景栏目只写几句话" hidden>
+      <div class="guide-chapter">完善角色卡</div><h2 tabindex="-1">背景栏目只写几句话</h2>
+      <p class="guide-lead">你之前已经有了职业、底色与动机。现在把它们补成几条方便跑团时参考的信息。</p>
+      <div class="guide-questions">
+        <div><b>外貌和特质</b><p>外观一个细节、性格一两个词，例如「总穿整洁的外套；说话克制，喜欢记笔记」。</p></div>
+        <div><b>思想与信念</b><p>一句角色相信的话，例如「每件事都应该有个解释」。</p></div>
+        <div><b>重要的人 / 地方 / 物品</b><p>挑一个最有情感分量的联系，例如一位曾帮助自己的长辈。标准规则可标为关键连接；其他栏目按需要补充。</p></div>
+        <div><b>经历、伤痕、恐惧</b><p>有就写，没有可以暂时留空。默认新调查员不应自行添加神话知识、第三类接触或特殊经历。</p></div>
+      </div>
+      <div class="guide-example"><p>背景不是你必须遵守的剧本。它是帮助你回答「遇到这件事，角色为什么会这样做？」的几个线索。跑团中有了新经历，再逐渐补充即可。</p></div>
+      <div class="guide-tip">如果给 KP 提供敏感背景或创伤题材，最好提前确认边界；无需为了显得有故事而强行添加沉重经历。</div>
+    </article>
+    <article class="guide-slide" data-chapter="完成与导入" data-short="最后检查，准备开始跑团" hidden>
+      <div class="guide-chapter">完成与导入</div><h2 tabindex="-1">最后检查，准备开始跑团</h2>
+      <p class="guide-lead">你现在不需要继续完善所有细节了。逐项核对，准备拿给 KP 审核。</p>
+      <div class="guide-checklist">
+        <label><input type="checkbox"> 姓名、年代、身份和职业符合模组要求。</label>
+        <label><input type="checkbox"> 角色有愿意调查、和队伍合作的理由。</label>
+        <label><input type="checkbox"> 已填写基础属性、年龄修正与 HP/SAN/MP/幸运。</label>
+        <label><input type="checkbox"> 职业、兴趣技能符合约定的加点规则；信用评级合理。</label>
+        <label><input type="checkbox"> 角色的背景和物品足以支持开场，暂时不必更详细。</label>
+      </div>
+      <div class="guide-example"><h3>接下来：保存角色卡 JSON</h3><p>在 Cthulhu Craft 的角色卡页面使用 JSON 导出功能，把文件下载到电脑上。保留这份初始 JSON，模组结束后可以在第三步用它合并成长数据。</p><a class="guide-inline-link" href="https://www.cthulhuclub.com/charSheetGenerator/" target="_blank" rel="noopener noreferrer">打开克苏鲁公社车卡工具（外部网页）</a></div>
+      <p class="fine">指南的交互在浏览器内运行，外部链接只有主动点击才会打开。</p>
+      <a class="primary download-link guide-finish" href="#import">进入第二步：导入 Discord</a>
+    </article>
+  </div>
+  <div class="guide-nav"><button id="guidePrev" type="button" class="secondary">上一页</button><span id="guidePageLabel" class="fine"></span><button id="guideNext" type="button" class="primary">下一页</button></div>
+  <details class="guide-sources"><summary>规则参考与说明</summary><p>面向标准《克苏鲁的呼唤》第七版调查员。示范和建议由本指南编写，非正式规则书替代品。请遵循 KP 的约定与模组要求。</p><ul><li>Chaosium《Call of Cthulhu: Keeper Rulebook》第 3 章（车卡、年龄、标准加点、可选车卡方式）。</li><li><a href="https://callofcthulhuwiki.chaosium.com/investigators/step-one-investigator-characteristics.html" target="_blank" rel="noopener noreferrer">Chaosium 旧版网络快速入门：基础属性</a></li><li><a href="https://callofcthulhuwiki.chaosium.com/investigators/step-two-secondary-attributes.html" target="_blank" rel="noopener noreferrer">衍生属性（快速规则）</a></li><li><a href="https://callofcthulhuwiki.chaosium.com/investigators/step-three-occupation-and-skills.html" target="_blank" rel="noopener noreferrer">职业与技能（快速规则）</a></li></ul><p class="fine">快速入门简化规则与完整版标准技能预算有所不同；本指南的默认技能流程使用标准七版预算法。</p></details>
+</section>
+<section id="growth" class="view" hidden>
+<a class="back" href="#home">返回工作台</a><div class="eyebrow">STEP 03 · GROWTH</div><h1 class="page-title">成长数据回传</h1><p class="intro">将 HKTRPG 跑团后的角色资料整合为 Cthulhu Craft 可用的 JSON，保留新的技能和状态。</p>
+<div class="progress"><span class="active" id="gP1">1 · 粘贴与校验</span><span id="gP2">2 · 编辑与存档</span><span id="gP3">3 · 下载 JSON</span></div>
+<section class="panel"><h2>粘贴 HKTRPG 角色卡</h2><p>在 Discord 发送 <code>.ch showall</code>，点击 HKTRPG Bot 回复的「Copy Text」，把整条回复粘贴到下方。无需删除 Discord 用户标记、彩色方块或分隔线；如果 Bot 分多条消息回复，请将后续内容依次粘贴在同一文本框中。</p>
+<label class="field"><span>Bot 完整回复</span><textarea id="gText" class="growth-paste" rows="10" placeholder="&lt;@Discord用户ID&gt;&#10;调查员姓名&#10;🟥STR: 40 🟧DEX: 70 …&#10;-------&#10;角色备注 …"></textarea></label>
+<button id="gParse" class="primary">解析角色卡</button><div id="gError" class="alert" role="alert" hidden></div></section>
+<section id="gVerify" class="panel" hidden><div class="section-head"><h2>核对理智上限</h2><span id="gCheckTag" class="tag"></span></div><p id="gImportSummary" class="muted"></p>
+<div class="budget-grid"><div class="budget"><label>当前理智上限</label><div class="budget-value"><strong id="gSanValue"></strong></div></div><div class="budget"><label>克苏鲁神话</label><div class="budget-value"><strong id="gMythValue"></strong></div></div><div class="budget"><label>正确理智上限（99 − 神话）</label><div class="budget-value"><strong id="gExpectedValue"></strong></div></div></div>
+<div id="gChecks" role="status"></div><button id="gFixSan" class="secondary" type="button" hidden>修正理智上限为正确值</button>
+<div class="growth-optional"><h3>保留原始资料（可选）</h3><p class="fine">Bot 只存技能总值，不保存原来的职业／兴趣点数分配和头像。若仍有模组开始前的 Cthulhu Craft JSON，可在此选择它以合并成长数据，保留原本的资料。没有原卡也能继续。</p><div class="section-head"><label class="muted"><input id="gOriginal" type="file" accept=".json,application/json"></label><button id="gRemoveOriginal" class="secondary" type="button">不使用原始 JSON</button></div><p id="gOriginalName" class="fine">未选择原始 JSON</p><p id="gSourceInfo" class="fine"></p><div id="gOriginalError" class="alert" hidden role="alert"></div></div>
+<div id="gWarnings"></div><button id="gOpenEditor" class="primary">确认初步核对，编辑角色卡</button></section>
+<section id="gEditor" class="panel" hidden><div class="section-head"><div><h2>编辑与存档</h2><p class="muted">调整当前数值与角色备注。技能总值的改动计入成长点，不核对职业或兴趣预算。</p></div><button id="gPng" class="secondary">生成角色卡图片</button></div><div id="gPngStatus" class="fine" role="status" aria-live="polite"></div>
+<section id="gPngPreview" class="png-preview" hidden><div class="section-head"><div><h3>角色卡图片已生成</h3><p id="gPngSize" class="fine"></p></div><button id="gClosePng" class="secondary">关闭预览</button></div><div class="png-actions"><a id="gDownloadPng" class="primary download-link" download>下载 PNG</a><button id="gCopyPng" class="secondary">复制图片</button><button id="gRawPng" class="secondary" hidden>切换备用图片</button></div><p class="fine">下载无反应时，可右键图片另存，或切换备用图片。</p><p id="gPngAction" class="fine" role="status"></p><div class="png-scroll"><img id="gPngImage" alt="成长后调查员角色卡高清 PNG 预览"></div></section>
+<div id="gLiveChecks" role="status"></div><button id="gFixSanEditor" class="secondary" hidden>修正理智上限为正确值</button>
+<div class="sheet"><div class="sheet-top"><div><div class="sheet-eyebrow">CALL OF CTHULHU · INVESTIGATOR</div><label class="name-label" for="gName">调查员姓名</label><input id="gName" class="char-name" maxlength="120"></div><img id="gAvatar" alt="角色头像" hidden></div><div id="gIdentity" class="identity"></div><h3>属性与状态</h3><div id="gStats" class="stats"></div>
+<div class="section-head"><h3>技能</h3><label class="toggle"><input type="checkbox" id="gAllSkills">显示全部技能</label></div><div class="skill-scroll"><table><thead><tr><th>技能</th><th>基础</th><th>职业</th><th>兴趣</th><th>成长</th><th>当前总值（可编辑）</th></tr></thead><tbody id="gSkillRows"></tbody></table></div><p class="fine dark">PNG 仅展示已加点或有快捷检定的技能总值。完整 JSON 保留所有技能。未提供原卡时，基础与成长拆分仅用于重建 JSON。</p>
+<h3>背景与资料</h3><p class="fine dark">所有可识别的备注都可调整；PNG 每项最多 800 字、合计最多 6,000 字，JSON 保留完整内容。</p><div id="gNotes"></div></div>
+<div class="section-head bottom"><button id="gConfirm" class="primary">确认当前角色，生成更新后的 JSON</button></div><div id="gExportError" class="alert" role="alert" hidden></div></section>
+<section id="gJsonPanel" class="panel" hidden><div class="section-head"><h2>下载成长后的 JSON</h2><span class="tag">已就绪</span></div><p>下载文件后，在 Cthulhu Craft 中导入它，继续使用这位调查员。建议保留原始 JSON 作为备份。</p><p id="gJsonName" class="muted"></p><a id="gDownloadJson" class="primary download-link" download>下载更新后的 JSON</a></section>
+</section>
+<section id="import" class="view" hidden>
+<a class="back" href="#home">返回工作台</a><div class="eyebrow">STEP 02 · DISCORD</div><h1 class="page-title">导入 Discord</h1><p class="intro">准备好 Cthulhu Craft 导出的角色 JSON，依次核对、保存并导入 HKTRPG。</p>
+<div class="progress"><span class="active" id="p1">1 · 读取与校验</span><span id="p2">2 · 编辑与存档</span><span id="p3">3 · 生成指令</span></div>
+<section class="panel"><h2>读取角色 JSON</h2><label id="drop" class="drop"><span class="upload-icon">⇧</span><b>选择 JSON 文件或拖到这里</b><span id="filename" class="muted">支持 Cthulhu Craft / Cthulhu Club 导出格式</span><input type="file" id="file" accept=".json,application/json"></label><div id="error" class="alert" role="alert" hidden></div></section>
+<section id="verify" class="panel" hidden><div class="section-head"><h2>检查加点与理智</h2><span id="checkTag" class="tag"></span></div><div id="autoFix" class="notice" hidden></div><div class="budget-grid"><div class="budget"><label for="jobBudget">职业点数预算</label><div class="budget-value"><input id="jobBudget" type="number" min="0" max="9999" placeholder="填写预算"><span id="jobUsed"></span></div><select id="jobFormula" aria-label="职业点数公式"><option value="">手动填写／使用 JSON 预算</option><option value="edu4">EDU × 4</option><option value="str">EDU × 2 + STR × 2</option><option value="dex">EDU × 2 + DEX × 2</option><option value="app">EDU × 2 + APP × 2</option><option value="pow">EDU × 2 + POW × 2</option></select><p id="jobSource" class="fine"></p></div><div class="budget"><label for="interestBudget">兴趣点数预算</label><div class="budget-value"><input id="interestBudget" type="number" min="0" max="9999"><span id="interestUsed"></span></div><p id="interestSource" class="fine"></p></div><div class="budget"><label>理智上限 / 神话技能</label><div class="budget-value"><strong id="sanInfo"></strong></div><p class="fine">正确上限 = 99 − 克苏鲁神话</p></div></div><div id="checks" role="status"></div><button id="openEditor" class="primary">确认初步核对，编辑角色卡</button><p class="fine">预算不符也可以继续，适用于房规或已有成长的角色。</p></section>
+<section id="editor" class="panel" hidden><div class="section-head"><div><h2>编辑与存档</h2><p class="muted">修改卡片上的数值；技能按基础、职业、兴趣、成长分别记录。</p></div><button id="png" class="secondary">生成角色卡图片</button></div>
+<div id="pngStatus" class="fine" role="status" aria-live="polite"></div>
+<section id="pngPreview" class="png-preview" hidden aria-labelledby="pngTitle"><div class="section-head"><div><h3 id="pngTitle">角色卡图片已生成</h3><p id="pngSize" class="fine"></p></div><button id="closePng" class="secondary" type="button">关闭预览</button></div><div class="png-actions"><a id="downloadPng" class="primary download-link" download>下载 PNG</a><button id="copyPng" class="secondary" type="button">复制图片</button><button id="rawPng" class="secondary" type="button" hidden>切换备用图片</button></div><p class="fine">使用「下载 PNG」可获得上方显示的随机文件名。如果下载没有反应，可右键图片另存为（浏览器可能使用默认名称），或切换备用图片。</p><p id="pngActionStatus" role="status" class="fine"></p><div class="png-scroll"><img id="pngImage" alt="调查员角色卡高清 PNG 预览"></div></section>
+<div id="liveChecks" role="status"></div><div id="sheet" class="sheet"><div class="sheet-top"><div><div class="sheet-eyebrow">CALL OF CTHULHU · INVESTIGATOR</div><label class="name-label" for="name">调查员姓名</label><input id="name" class="char-name" maxlength="120"></div><img id="avatar" alt="角色头像" hidden></div><div id="identity" class="identity"></div><h3>属性与状态</h3><div id="stats" class="stats"></div><div class="section-head"><h3>技能</h3><label class="toggle"><input type="checkbox" id="allSkills">显示未加点技能</label></div><div class="skill-scroll"><table><thead><tr><th>技能</th><th>基础</th><th>职业</th><th>兴趣</th><th>成长</th><th>总值</th></tr></thead><tbody id="skillRows"></tbody></table></div><p class="fine dark">未加点技能不会出现在保存的图片中，但会保留在 HKTRPG 状态数据里。</p><h3>背景与资料</h3><p class="fine dark">所有文字字段可修改；PNG 每项最多 800 字、合计最多 6,000 字，超出会注明截断。指令保留完整备注。</p><div id="notes"></div></div><div class="section-head bottom"><button id="confirm" class="primary">确认当前角色并生成指令</button></div></section>
+<section id="output" class="panel" hidden><div class="section-head"><h2>HKTRPG 导入指令</h2><span class="tag" id="cmdCount"></span></div><p>在 Bot 可见的频道里按顺序发送。每条成功后再发送下一条；每条最多 1,800 字符，给 Discord 的 2,000 字限制留出余量。</p><div id="segments"></div><div class="instructions"><h3>启用并核对角色</h3><p>全部发送成功后，使用角色卡：</p><div class="code-row"><code id="useCmd"></code><button class="secondary" id="copyUse">复制</button></div><p>发送 <code>.ch showall</code> 查看完整资料，<code>.ch button</code> 生成掷骰按钮。技能成长可用 <code>.ch st心理学 +5</code>，相应快捷检定将自动读取更新值。</p><p class="fine">指令依据你提供的 HKTRPG 文档生成。请先在测试频道确认分段编辑是否保留前段，同名角色卡可能受影响，勿覆盖仍在跑团的卡。备注中的指令保留符号会替换成全角，换行转为可读分隔符。</p></div></section>
+</section>
+</main>
+<footer>非营业时间 · COC 角色卡工作台 <span>仅在浏览器内处理角色资料</span></footer>
+<script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

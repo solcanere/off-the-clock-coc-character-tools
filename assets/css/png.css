@@ -1,0 +1,6 @@
+.png-preview{margin:16px 0 22px;border:1px solid #55706c;padding:18px;background:#101e20;border-radius:8px}
+.png-actions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 10px}
+.download-link{display:inline-block;font-weight:650;padding:10px 16px;border:1px solid var(--accent);border-radius:8px;margin:0}
+.png-scroll{margin-top:14px;max-height:560px;overflow:auto;background:#263532;border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}
+.png-scroll img{display:block;width:min(100%,780px);height:auto;margin:auto;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
+#pngStatus:not(:empty){margin-top:10px;color:var(--accent)}
