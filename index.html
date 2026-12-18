@@ -4,19 +4,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>非营业时间 · COC 角色卡整合指南</title>
+  <title>「非营业时间」 · COC 角色卡整合指南</title>
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/png.css">
   <link rel="stylesheet" href="./assets/css/growth.css">
   <link rel="stylesheet" href="./assets/css/guide.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#home"><span class="mark">✦</span><span>非营业时间 <small>COC 角色卡工作台</small></span></a><nav><a href="#guide">车卡指南</a><a href="#import">导入 Discord</a><a href="#growth">成长回传</a></nav></header>
+<header class="top"><a class="brand" href="#home"><span class="mark">✦</span><span>「非营业时间」 <small>COC 角色卡工作台</small></span></a><nav><a href="#guide">车卡指南</a><a href="#import">导入 Discord</a><a href="#growth">成长回传</a></nav></header>
 <main>
 <section id="home" class="view">
-<div class="hero"><div class="eyebrow">CALL OF CTHULHU · 7TH EDITION</div><h1>调查员的<br>角色卡工作台</h1><p>从 Cthulhu Craft 车卡，到 Discord 跑团，再到模组结束后的成长记录。让一张角色卡贯穿整个故事。</p></div>
-<div class="routes"><a class="route" href="#guide"><div class="step-label">01 <span class="muted">可使用</span></div><h2>车卡指南</h2><p>从零开始创建调查员</p><span class="route-link">开始车卡</span></a><a class="route featured" href="#import"><div class="step-label">02 <span class="ready">可使用</span></div><h2>导入 Discord</h2><p>校验 JSON、编辑角色卡、保存图片，生成 HKTRPG 指令。</p><span class="route-link">开始导入</span></a><a class="route" href="#growth"><div class="step-label">03 <span class="ready">可使用</span></div><h2>成长数据回传</h2><p>将跑团后的角色数据恢复为 Cthulhu Craft JSON</p><span class="route-link">开始回传</span></a></div>
-<div class="privacy"><span>◇</span> 所有角色资料仅在浏览器内处理，不上传角色资料、不保留。</div>
+<div class="hero"><div class="eyebrow">CALL OF CTHULHU · 7TH EDITION</div><h1>角色卡工作台</h1><p><a class="guide-inline-link" href="https://www.cthulhuclub.com/charSheetGenerator/" target="_blank" rel="noopener noreferrer">Cthulhu Craft 调查员角色生成器（外部网页）</a>和 Discord HKTRPG之间数据传输的半自动化流程</p></div>
+<div class="routes"><a class="route" href="#guide"><div class="step-label">01 </div><h2>车卡指南</h2><p>从零开始创建调查员</p><span class="route-link">开始车卡</span></a><a class="route featured" href="#import"><div class="step-label">02 </div><h2>导入 Discord</h2><p>校验 JSON、编辑角色卡、保存图片，生成 HKTRPG 指令。</p><span class="route-link">开始导入</span></a><a class="route" href="#growth"><div class="step-label">03 </div><h2>成长数据回传</h2><p>将跑团后的角色数据恢复为生成器导入所需JSON</p><span class="route-link">开始回传</span></a></div>
 </section>
 <section id="guide" class="view" hidden>
   <a class="back" href="#home">返回工作台</a>
@@ -211,7 +210,7 @@
 <section id="output" class="panel" hidden><div class="section-head"><h2>HKTRPG 导入指令</h2><span class="tag" id="cmdCount"></span></div><p>在 Bot 可见的频道里按顺序发送。每条成功后再发送下一条；每条最多 1,800 字符，给 Discord 的 2,000 字限制留出余量。</p><div id="segments"></div><div class="instructions"><h3>启用并核对角色</h3><p>全部发送成功后，使用角色卡：</p><div class="code-row"><code id="useCmd"></code><button class="secondary" id="copyUse">复制</button></div><p>发送 <code>.ch showall</code> 查看完整资料，<code>.ch button</code> 生成掷骰按钮。技能成长可用 <code>.ch st心理学 +5</code>，相应快捷检定将自动读取更新值。</p><p class="fine">指令依据你提供的 HKTRPG 文档生成。请先在测试频道确认分段编辑是否保留前段，同名角色卡可能受影响，勿覆盖仍在跑团的卡。备注中的指令保留符号会替换成全角，换行转为可读分隔符。</p></div></section>
 </section>
 </main>
-<footer>非营业时间 · COC 角色卡工作台 <span>仅在浏览器内处理角色资料</span></footer>
-<script type="module" src="./assets/js/main.js"></script>
+<footer>「非营业时间」 · COC 角色卡工作台 <span>此工具由AI辅助开发。所有数据仅在浏览器内处理，不上传角色资料、不保留。数据不经 AI 处理。</span></footer>
+<script type="module" src="./assets/js/main.js?v=2"></script>
 </body>
 </html>

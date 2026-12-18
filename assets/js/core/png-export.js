@@ -25,7 +25,7 @@ function renderPNG(c,portrait=null){
  if(!skills.length){text('暂无加点技能',pad,y,26,muted);y+=40;}
  section('背景与资料');let clipped=clipNotes(c);for(const n of clipped.n){y+=12;y+=wrap(n.label,pad,y,inner,24,green,true);y+=wrap(n.value,pad,y,inner,26,ink)+14;}
  if(clipped.clipped)y+=wrap('部分资料因篇幅超限而截断；请保留原始 JSON 或查看完整 Discord 备注。',pad,y,inner,23,'#91531d');
- y+=36;rect(pad,y,inner,2,line);y+=20;text('非营业时间 · COC 角色卡存档',pad,y,20,muted);y+=70;
+ y+=36;rect(pad,y,inner,2,line);y+=20;text('「非营业时间」 · COC 角色卡存档',pad,y,20,muted);y+=70;
  if(y>26000)throw Error('图片内容过长，请减少文字后再保存。');
  // Limit canvas backing-store size for mobile/Safari while retaining all content.
  const scale=Math.min(1,8192/y,Math.sqrt(12000000/(W*y)));

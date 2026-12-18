@@ -15,7 +15,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}
 nav a:hover,.back:hover{color:var(--accent)}
 main{max-width:1120px;margin:0 auto;padding:42px 28px 70px;min-height:77vh}
-.hero{padding:56px 0 34px;max-width:650px}
+.hero{padding:56px 0 34px}
 .eyebrow,.sheet-eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
 h1,h2,h3,p{margin-top:0}
 h1{font-family:Georgia,"Songti SC","STSong",serif;font-size:clamp(42px,7vw,76px);line-height:1.12;letter-spacing:-.04em;margin:18px 0 24px;font-weight:500}
@@ -23,6 +23,7 @@ h2{font-size:24px;line-height:1.35;font-weight:650;margin-bottom:15px}
 h3{font-size:18px;line-height:1.4;margin:22px 0 12px}
 p{margin-bottom:12px}
 .hero p,.intro{color:var(--muted);font-size:18px;max-width:610px}
+.hero p{max-width:none}
 .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .route{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);padding:26px;border-radius:12px;min-height:255px;transition:.15s}
 .route:hover{border-color:var(--accent);transform:translateY(-3px)}
