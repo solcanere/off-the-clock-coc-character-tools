@@ -25,6 +25,7 @@ p{margin-bottom:12px}
 .hero p,.intro{color:var(--muted);font-size:18px;max-width:610px}
 .hero p{max-width:none}
 #growth > .intro{max-width:none}
+#import > .intro{max-width:none}
 .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .route{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel);padding:26px;border-radius:12px;min-height:255px;transition:.15s}
 .route:hover{border-color:var(--accent);transform:translateY(-3px)}
