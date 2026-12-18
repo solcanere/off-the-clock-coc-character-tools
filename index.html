@@ -20,7 +20,7 @@
 <section id="guide" class="view" hidden>
   <a class="back" href="#home">返回工作台</a>
   <div class="eyebrow">STEP 01</div>
-  <h1 class="page-title guide-title">第一次车卡</h1>
+  <h1 class="page-title guide-title">车卡指南</h1>
   <p class="intro guide-intro">和角色卡一起打开这个指南。不需要先读完规则书。 <a class="guide-inline-link" href="https://www.cthulhuclub.com/charSheetGenerator/" target="_blank" rel="noopener noreferrer">打开 Cthulhu Craft 调查员角色生成器（外部网页）</a></p>
   <div class="guide-toolbar" aria-label="指南进度">
     <div class="guide-progress-meta"><span id="guideCount" class="guide-count" aria-live="polite"></span><label class="guide-jump-label" for="guideJump">跳转至 <select id="guideJump"></select></label></div>
@@ -35,35 +35,34 @@
       <p>第一人称「我翻看笔记本」与第三人称「她翻看笔记本」都可以。文字团同样适用。</p>
       <div class="guide-action"><strong>换一个行动试试</strong><div class="guide-choice-buttons"><button type="button" class="secondary guide-practice" data-action="look">看看笔记封面</button><button type="button" class="secondary guide-practice" data-action="ask">追问管理员对笔记主人的印象</button><button type="button" class="secondary guide-practice" data-action="leave">看看活动室里其他东西</button></div><p id="guidePracticeReply" class="guide-practice-reply" aria-live="polite" hidden></p></div>
     </article>
-    <article class="guide-slide" data-chapter="了解跑团" data-short="先问 KP，再车卡" hidden>
-      <div class="guide-chapter">了解跑团</div><h2 tabindex="-1">先问 KP，再车卡</h2>
-      <p class="guide-lead">你还不知道角色会遇到什么，所以先问几件不涉及剧情答案的事。这样比盲目加点更有用。</p>
-      <div class="guide-questions"><div><b>01 · 故事在哪发生？</b><p>年代、地区、语言、调查员是否彼此认识。</p></div><div><b>02 · 什么人适合加入？</b><p>适合的职业、背景、调查动机，以及不适合的设定。</p></div><div><b>03 · 哪些能力值得准备？</b><p>推荐技能、车卡方式、技能上限或其他房规。</p></div><div><b>04 · 其他玩家准备了什么？</b><p>问大致职业和擅长方向即可，互补但不必完全避免重合。</p></div></div>
-      <div class="guide-example"><p id="guideKPMessage">我是第一次跑 COC，想先车一张适合这个模组的卡。可以在不剧透的情况下告诉我年代和地点、推荐的职业/背景、特别有用的技能，以及车卡方式、技能上限和其他房规吗？如果有其他 PL，也想大致了解大家的角色方向。</p><button type="button" id="guideCopyKP" class="secondary">复制这段话</button> <span id="guideCopyFeedback" class="fine" role="status"></span></div>
-      <div class="guide-tip">如果 KP 已经提供了招募帖或导入设定，先读它。之后所有规则示范都以你们团的约定为准。</div>
+    <article class="guide-slide" data-chapter="了解跑团" data-short="为特定模组车卡时，请先询问KP" hidden>
+      <div class="guide-chapter">了解跑团</div><h2 tabindex="-1">为特定模组车卡时，请先询问KP</h2>
+      <p class="guide-lead">在不剧透的情况下从KP处得到一些模组相关的设定和背景，会更有代入感。</p>
+      <div class="guide-questions"><div><b>01 · 故事在哪发生？</b><p>年代、地区、语言、调查员是否彼此认识。</p></div><div><b>02 · 什么人适合加入？</b><p>适合的职业、背景、调查动机，以及不适合的设定。</p></div><div><b>03 · 哪些能力值得准备？</b><p>推荐技能、车卡方式、技能上限或其他房规。</p></div><div><b>04 · 其他玩家准备了什么？</b><p>了解大致职业和擅长方向即可，互补但不必完全避免重合。</p></div></div>
+      <div class="guide-tip">以上信息也可能在 KP 提供的招募帖或导入设定中找到。具体规则、设定和示范请以团内约定为准。</div>
     </article>
     <article class="guide-slide" data-chapter="塑造调查员" data-short="选一个容易开始的职业" hidden>
       <div class="guide-chapter">塑造调查员</div><h2 tabindex="-1">选一个容易开始的职业</h2>
-      <p class="guide-lead">职业帮你决定角色平时会做什么，以及为什么有机会接触调查。以下是灵感，不是固定职业技能表。</p>
+      <p class="guide-lead">职业能够帮你决定角色平时会做什么，以及为什么有机会接触调查。以下是一些适合新手的职业作为启发；COC官方提供超一百种职业选择，也可与KP商量自定义职业。</p>
       <div class="guide-occupation-grid">
-        <div class="guide-occupation"><h3>私家侦探</h3><p>擅长寻找线索、访谈和推理；有人委托就很自然地进入剧情。</p><span>侦查 · 心理学 · 图书馆使用</span></div>
+        <div class="guide-occupation"><h3>私家侦探</h3><p>擅长寻找线索、访谈和推理；有人委托就能很自然地进入剧情。</p><span>侦查 · 心理学 · 图书馆使用</span></div>
         <div class="guide-occupation"><h3>好奇的学生</h3><p>兴趣广、愿意学，可以是本地学生、实习生或来访者。好奇心本身就是动力。</p><span>图书馆使用 · 学科知识 · 聆听</span></div>
-        <div class="guide-occupation"><h3>记者 / 摄影记者</h3><p>善于与陌生人交谈、搜集证词，追着一条新闻走。</p><span>说服 · 心理学 · 摄影</span></div>
+        <div class="guide-occupation"><h3>记者 / 摄影记者</h3><p>善于与陌生人交谈、搜集证词，追着新闻走。</p><span>说服 · 心理学 · 摄影</span></div>
         <div class="guide-occupation"><h3>护士 / 医护人员</h3><p>更关心人的安危，能够观察异常、照顾队友，带来不同的视角。</p><span>急救 · 医学相关知识 · 聆听</span></div>
       </div>
-      <details class="guide-detail"><summary>哪些设定对新手反而比较难？</summary><p>完全不愿参与调查的人、拒绝跟任何人合作的独行者、无条件用暴力解决问题的人，或事事都要成为最强专家的角色。不是不能玩，而是它们要求更多与 KP、其他玩家的协调。一个可以害怕、可以怀疑，但最后愿意行动的普通人通常很好玩。</p></details>
-      <div class="guide-tip"><b>去角色卡填写：</b>选择符合模组时代、地点的职业，写下职业名称；确定职业规则或请 KP 批准自定义职业。</div>
+      <details class="guide-detail"><summary>哪些设定对新手比较难？</summary><p>完全不愿参与调查的人、拒绝跟任何人合作的独行者、无条件用暴力解决问题的人，或事事都要成为最强专家的角色。不是不能玩，而是它们要求更多与 KP、其他玩家的协调。一个可以害怕、可以怀疑，但最后愿意行动的普通人通常会好玩。</p></details>
+      <div class="guide-tip"><b>去角色卡填写：</b>选择符合模组时代、地点的职业，写下职业名称；确定职业规则，或请 KP 批准自定义职业。</div>
     </article>
     <article class="guide-slide" data-chapter="塑造调查员" data-short="让角色有一个行动理由" hidden>
       <div class="guide-chapter">塑造调查员</div><h2 tabindex="-1">让角色有一个行动理由</h2>
-      <p class="guide-lead">你不需要写十年的人生史。先回答三个问题，足够让角色在第一幕开始行动。</p>
+      <p class="guide-lead">你的角色不需要一个详细的人物小传。先回答这三个问题，让角色在第一幕开始行动起来。</p>
       <div class="guide-questions">
         <div><b>底色 · 我是怎样的人？</b><p>选一两个特点：重视证据、热心、谨慎、嘴硬心软、好奇、可靠。</p></div>
         <div><b>动机 · 我为什么调查？</b><p>工作职责、重要的人、好奇心、承诺、想弄清某件事。要有足够理由继续走下去。</p></div>
         <div><b>联系 · 我为什么在这里？</b><p>和 KP 提供的开场背景连接起来：受邀、住在附近、认识一位当事人、负责相关工作。</p></div>
       </div>
-      <div class="guide-example"><div class="guide-small">两句话就足够</div><p>「一位习惯用证据解决问题的社区记者。她接受了熟人的求助，因为不希望一件小事无声无息地被忘记。」</p></div>
-      <div class="guide-tip">填写姓名、性别（按角色设定）、出生地、居住地及年龄。第一次车卡推荐成年角色（20–39 岁），年龄规则较简单，且职业经历容易解释。具体年龄仍按模组要求。</div>
+      <div class="guide-example"><div class="guide-small">两句话的设定就够了</div><p>「一位热心的社区记者。她接受了熟人的求助，因为不希望因这是件警察看不上的小事就得不到解决。」</p></div>
+      <div class="guide-tip"><b>去角色卡填写：</b>角色的姓名、性别、出生地、居住地及年龄。除非模组特别要求，第一次车卡推荐成年角色（20–39 岁），年龄规则较简单，且职业经历容易解释。</div>
     </article>
     <article class="guide-slide" data-chapter="填写基础数据" data-short="认识八项基础属性" hidden>
       <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">认识八项基础属性</h2>

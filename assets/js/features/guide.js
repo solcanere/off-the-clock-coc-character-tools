@@ -1,4 +1,4 @@
-import { node, copyText } from "../core/dom.js";
+import { node } from "../core/dom.js";
 import { replies, characteristics, presets } from "../data/guide-content.js";
 
 
@@ -31,7 +31,6 @@ import { replies, characteristics, presets } from "../data/guide-content.js";
     practice.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     $('guidePracticeReply').textContent=replies[button.dataset.action];$('guidePracticeReply').hidden=false;
   });});
-  $('guideCopyKP').addEventListener('click',()=>copyText($('guideKPMessage').textContent,$('guideCopyFeedback')));
   function renderValues(container, values){
     container.replaceChildren();
     characteristics.forEach(([abbr,cn])=>{
