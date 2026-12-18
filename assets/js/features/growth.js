@@ -58,6 +58,13 @@ G('gOriginal').addEventListener('change',async e=>{
  try{if(f.size>20*1024*1024)throw Error('原始 JSON 超过 20 MB。');let d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));initializeGrowth(growthParsed,d);G('gOriginalError').hidden=true;G('gOriginalName').textContent=f.name;}
  catch(err){G('gOriginalError').textContent=err.message;G('gOriginalError').hidden=false;e.target.value='';}
 });
+G('gRemoveOriginal').addEventListener('click',()=>{
+ if(!growthParsed)return;
+ G('gOriginal').value='';
+ G('gOriginalError').hidden=true;
+ G('gOriginalName').textContent='未选择原始 JSON';
+ initializeGrowth(growthParsed,null);
+});
 G('gFixSan').addEventListener('click',fixGrowthSan);G('gFixSanEditor').addEventListener('click',fixGrowthSan);
 G('gOpenEditor').addEventListener('click',()=>{G('gEditor').hidden=false;G('gP2').classList.add('active');G('gAllSkills').checked=false;renderGrowthEditor();G('gEditor').scrollIntoView({behavior:'smooth'});});
 G('gAllSkills').addEventListener('change',renderGrowthSkills);G('gName').addEventListener('input',e=>{growthCard.name=e.target.value;growthDirty();});

@@ -1,5 +1,5 @@
 .guide-title{margin-bottom:14px}
-.guide-intro{max-width:740px}
+.guide-intro{max-width:none}
 .guide-toolbar{margin:22px 0 16px}
 .guide-progress-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .guide-count{font-weight:650;font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
