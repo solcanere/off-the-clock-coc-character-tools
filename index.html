@@ -61,37 +61,45 @@
         <div><b>动机 · 我为什么调查？</b><p>工作职责、重要的人、好奇心、承诺、想弄清某件事。要有足够理由继续走下去。</p></div>
         <div><b>联系 · 我为什么在这里？</b><p>和 KP 提供的开场背景连接起来：受邀、住在附近、认识一位当事人、负责相关工作。</p></div>
       </div>
-      <div class="guide-example"><div class="guide-small">两句话的设定就够了</div><p>「一位热心的社区记者。她接受了熟人的求助，因为不希望因这是件警察看不上的小事就得不到解决。」</p></div>
+      <div class="guide-example"><div class="guide-small">两句话的设定就够了</div><p>「一位热心的社区记者。她接受了熟人的求助，因为希望推动这件被警察看不上的小事得到解决。」</p></div>
       <div class="guide-tip"><b>去角色卡填写：</b>角色的姓名、性别、出生地、居住地及年龄。除非模组特别要求，第一次车卡推荐成年角色（20–39 岁），年龄规则较简单，且职业经历容易解释。</div>
     </article>
     <article class="guide-slide" data-chapter="填写基础数据" data-short="认识八项基础属性" hidden>
       <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">认识八项基础属性</h2>
-      <p class="guide-lead">属性是未经专门训练的身体、认知和心理能力。不要急着最优化，想想这个角色更擅长什么。</p>
+      <p class="guide-lead">基础属性是未经专门训练的身体、认知和心理能力。比起最优化，可以想想这个角色更擅长什么。</p>
       <div class="guide-attr-grid">
         <div><b>STR 力量</b><span>搬重物、施力。</span></div><div><b>CON 体质</b><span>抵抗伤害、疲劳，关系到 HP。</span></div>
         <div><b>SIZ 体型</b><span>身体大小和质量，关系到 HP、体格。</span></div><div><b>DEX 敏捷</b><span>行动灵活、反应及时，影响闪避。</span></div>
         <div><b>APP 外貌</b><span>整体外在魅力、给人的印象，不是人格好坏。</span></div><div><b>INT 智力</b><span>理解、推理、联想，决定兴趣技能点。</span></div>
-        <div><b>EDU 教育</b><span>积累的知识和经验，未必来自学校。</span></div><div><b>POW 意志</b><span>精神韧性与意志，决定初始 SAN 和 MP。</span></div>
+        <div><b>EDU 教育</b><span>积累的知识和经验，不一定来自学校。</span></div><div><b>POW 意志</b><span>精神韧性与意志，决定初始 SAN 和 MP。</span></div>
       </div>
       <div class="guide-tip"><b>新手提示：</b>一般调查向人物可以优先考虑 INT、EDU 和 POW，再根据职业选择 DEX、APP 等。没有哪一个属性是所有角色都必须很高的。</div>
     </article>
     <article class="guide-slide" data-chapter="填写基础数据" data-short="选择一种属性生成方式" hidden>
       <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">选择一种属性生成方式</h2>
-      <p class="guide-lead">按照 KP 同意的方法填写八项属性。下面的工具只提供示例或随机结果，不会创建或收集你的角色卡。</p>
-      <div class="guide-method-tabs" role="group" aria-label="属性生成方式"><button type="button" id="guideFixedMethod" class="guide-method selected" aria-pressed="true">固定数组 · 推荐</button><button type="button" id="guideDiceMethod" class="guide-method" aria-pressed="false">普通掷骰</button></div>
+      <p class="guide-lead">COC支持几种不同的基础属性加点方式， KP 也通常有偏好的房规。本指南推荐三种常见方式，但请以KP为准。</p>
+      <div class="guide-method-tabs" role="group" aria-label="属性生成方式"><button type="button" id="guideFixedMethod" class="guide-method selected" aria-pressed="true">固定数组（新手友好）</button><button type="button" id="guideDiceMethod" class="guide-method" aria-pressed="false">随机掷骰（经典体验）</button><button type="button" id="guideBuyMethod" class="guide-method" aria-pressed="false">460买点（可塑性高）</button></div>
       <div id="guideFixedPanel">
-        <p>把这八个数值分配给八项属性，每个数字只使用一次（重复数字各有对应份数）。总和为 460。</p>
+        <p>快速生成一名能力均衡的调查员，无需复杂计算。</p>
+        <p>将以下八个数值分配给八项基础属性，每个数字只使用一次（重复数字各有对应份数）。总和为 460。</p>
         <div class="guide-number-pool" aria-label="固定数组数值"><span>40</span><span>50</span><span>50</span><span>50</span><span>60</span><span>60</span><span>70</span><span>80</span></div>
         <label class="guide-select-label">参考分配 <select id="guidePreset"><option value="investigation">调查研究型</option><option value="social">沟通社交型</option><option value="practical">机敏实务型</option></select></label>
         <div id="guideFixedValues" class="guide-dice-grid"></div>
-        <p class="fine">这是分配示例，不是职业限定。年龄修正还没有应用。</p>
+        <p class="fine">以上为基础点数的分配示例，仅供参考。下一步的年龄修正可能会在此原始数值上进一步影响点数。</p>
       </div>
       <div id="guideDicePanel" hidden>
-        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。<br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。</p>
+        <p>让骰子决定你的天赋，并从随机结果中寻找角色创作灵感。</p>
+        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。 <span class="fine">(3d6) x 5</span><br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。 <span class="fine">(2d6 + 6) x 5</span></p>
         <button id="guideRollAttributes" type="button" class="primary">掷一组属性</button><div id="guideDiceValues" class="guide-dice-grid" aria-live="polite"></div>
-        <p class="fine">按掷出的对应属性填写；是否允许交换或重掷由 KP 决定，不要为了好数值无限重掷。</p>
+        <p class="fine">默认情况下，每项属性单独掷骰，结果不可重掷、不可互换。经KP同意，也可能获得重掷机会，或先掷出八个数值再自由分配。</p>
       </div>
-      <div class="guide-tip"><b>去角色卡填写：</b>按照团的规则输入八项原始属性，接下来进行年龄修正。固定数组与标准职业/兴趣点分配的组合需得到 KP 认可；完整快速车卡法的技能分配规则不同。</div>
+      <div id="guideBuyPanel" hidden>
+        <p>根据你的人物构想自由分配属性，精确塑造角色的优势与弱点。</p>
+        <p>将 460 点分配给 STR、CON、SIZ、DEX、APP、INT、POW、EDU 八项属性；每项需在 15 到 90 之间。</p>
+        <div class="guide-example"><div class="guide-small">分配示例（合计 460）</div><p>STR 50 · CON 55 · SIZ 60 · DEX 65 · APP 50 · INT 60 · POW 60 · EDU 60</p></div>
+        <p class="fine">按职业和角色概念分配。INT 与 SIZ 通常建议至少 40；是否采用此建议请和 KP 确认。</p>
+      </div>
+      <div class="guide-tip"><b>去角色卡填写：</b>选择合适的规则输入八项基础属性，进入下一步进行年龄修正。固定数组（指南当前页）与标准职业 / 兴趣点分配（指南10 - 12页）的组合需得到 KP 认可；完整 / 快速车卡法的技能分配规则不同。</div>
     </article>
     <article class="guide-slide" data-chapter="填写基础数据" data-short="年龄修正：通常只做一次检定" hidden>
       <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">年龄修正：通常只做一次检定</h2>

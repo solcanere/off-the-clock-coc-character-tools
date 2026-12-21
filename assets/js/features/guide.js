@@ -42,13 +42,17 @@ import { replies, characteristics, presets } from "../data/guide-content.js";
   }
   function renderPreset(){renderValues($('guideFixedValues'),presets[$('guidePreset').value]||presets.investigation);}
   $('guidePreset').addEventListener('change',renderPreset);renderPreset();
-  function setMethod(fixed){
-    $('guideFixedPanel').hidden=!fixed;$('guideDicePanel').hidden=fixed;
-    $('guideFixedMethod').classList.toggle('selected',fixed);$('guideDiceMethod').classList.toggle('selected',!fixed);
-    $('guideFixedMethod').setAttribute('aria-pressed',String(fixed));$('guideDiceMethod').setAttribute('aria-pressed',String(!fixed));
+  function setMethod(method){
+    for(const [name,panelId,buttonId] of [['fixed','guideFixedPanel','guideFixedMethod'],['dice','guideDicePanel','guideDiceMethod'],['buy','guideBuyPanel','guideBuyMethod']]){
+      const selected=method===name;
+      $(panelId).hidden=!selected;
+      $(buttonId).classList.toggle('selected',selected);
+      $(buttonId).setAttribute('aria-pressed',String(selected));
+    }
   }
-  $('guideFixedMethod').addEventListener('click',()=>setMethod(true));
-  $('guideDiceMethod').addEventListener('click',()=>setMethod(false));
+  $('guideFixedMethod').addEventListener('click',()=>setMethod('fixed'));
+  $('guideDiceMethod').addEventListener('click',()=>setMethod('dice'));
+  $('guideBuyMethod').addEventListener('click',()=>setMethod('buy'));
   const d6=()=>Math.floor(Math.random()*6)+1,sum=arr=>arr.reduce((a,b)=>a+b,0);
   let rolled=false;
   $('guideRollAttributes').addEventListener('click',()=>{
