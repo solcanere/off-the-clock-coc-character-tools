@@ -63,9 +63,12 @@ import { replies, characteristics, presets } from "../data/guide-content.js";
     });
     renderValues($('guideDiceValues'),values);rolled=true;$('guideRollAttributes').textContent='重新掷一组（需 KP 同意）';
   });
+  const luckResults=[];
   $('guideLuckRoll').addEventListener('click',()=>{
+    if(luckResults.length===2)luckResults.length=0;
     const dice=Array.from({length:3},d6);
-    $('guideLuckResult').textContent='('+dice.join(' + ')+') × 5 = '+sum(dice)*5;
+    luckResults.push('('+dice.join(' + ')+') × 5 = '+sum(dice)*5);
+    $('guideLuckResult').textContent=luckResults.join('；');
   });
   $('guideRollSkill').addEventListener('click',()=>{
     const result=Math.floor(Math.random()*100)+1,degree=result===1?'大成功':result===100?'大失败':result<=12?'极难成功':result<=30?'困难成功':result<=60?'普通成功':'失败';

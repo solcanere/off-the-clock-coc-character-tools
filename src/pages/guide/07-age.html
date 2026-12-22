@@ -1,7 +1,10 @@
-    <article class="guide-slide" data-chapter="填写基础数据" data-short="年龄修正：通常只做一次检定" hidden>
-      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">年龄修正：通常只做一次检定</h2>
-      <p class="guide-lead">标准七版中，20–39 岁的调查员车卡时有一次 EDU 提升机会。不需要修改其他基本属性。</p>
-      <div class="guide-example"><div class="guide-small">示范 · 角色 EDU 60</div><div class="guide-steps-mini"><div><b>1</b><span>掷 1D100</span></div><div><b>2</b><span>结果大于 60 才成功</span></div><div><b>3</b><span>成功则加 1D10，最高 99</span></div></div><p>例如掷出 74，再掷 6，EDU 就由 60 变成 66。如果掷出 42，保持 60。</p></div>
-      <details class="guide-detail"><summary>如果角色不是 20–39 岁呢？</summary><p>15–19 岁：STR 与 SIZ 合计扣 5（自行分配），EDU 另扣 5；幸运掷两次取较高的一次。</p><div class="skill-scroll"><table><thead><tr><th>年龄</th><th>STR/CON/DEX 合计减值</th><th>APP</th><th>EDU 提升次数</th><th>MOV 减值</th></tr></thead><tbody><tr><td>40–49</td><td>5</td><td>−5</td><td>2</td><td>1</td></tr><tr><td>50–59</td><td>10</td><td>−10</td><td>3</td><td>2</td></tr><tr><td>60–69</td><td>20</td><td>−15</td><td>4</td><td>3</td></tr><tr><td>70–79</td><td>40</td><td>−20</td><td>4</td><td>4</td></tr><tr><td>80–89</td><td>80</td><td>−25</td><td>4</td><td>5</td></tr></tbody></table></div><p class="fine">每次 EDU 提升以当时的 EDU 为准。特殊年龄、低属性和房规请咨询 KP。</p></details>
-      <div class="guide-tip"><b>去角色卡填写：</b>完成年龄相关的调整后，才计算职业点、衍生属性等。如果角色卡工具已经执行了修正，不要重复应用。</div>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="幸运和年龄修正" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">幸运</h2>
+      <p class="guide-lead">幸运（LUCK）由 3D6 × 5 决定。掷一次幸运骰，记录调查员的初始幸运值。</p>
+      <div class="guide-example"><p>掷三个六面骰，将结果相加后乘以 5。15–19 岁的调查员掷两次，取较高结果。</p><button id="guideLuckRoll" type="button" class="secondary">掷一次幸运</button> <strong id="guideLuckResult" aria-live="polite"></strong></div>
+      <h2>年龄修正</h2>
+      <p class="guide-lead">标准七版中，20–39 岁的调查员车卡时有一次 EDU 提升机会。无需修改其他基本属性。</p>
+      <div class="guide-example"><div class="guide-small">示范 · 角色 EDU 60</div><div class="guide-steps-mini"><div><b>第一步</b><span>掷 1D100</span></div><div><b>第二步</b><span>结果大于 60 则成功</span></div><div><b>第三步</b><span>成功则在原有基础上加 1D10，最高 99</span></div></div><p>例如掷出 74，再掷出 6，EDU 就由 60 变成 66。如果掷出 42，则保持 60。</p></div>
+      <details class="guide-detail"><summary>如果角色不是 20–39 岁呢？</summary><p>15–19 岁：STR 与 SIZ 合计扣 5（自行分配），EDU 扣 5；幸运掷两次取较高的一次。</p><div class="skill-scroll"><table><thead><tr><th>年龄</th><th>STR/CON/DEX 合计减值</th><th>APP</th><th>EDU 提升检定次数</th><th>MOV 减值</th></tr></thead><tbody><tr><td>40–49</td><td>5</td><td>−5</td><td>2</td><td>1</td></tr><tr><td>50–59</td><td>10</td><td>−10</td><td>3</td><td>2</td></tr><tr><td>60–69</td><td>20</td><td>−15</td><td>4</td><td>3</td></tr><tr><td>70–79</td><td>40</td><td>−20</td><td>4</td><td>4</td></tr><tr><td>80–89</td><td>80</td><td>−25</td><td>4</td><td>5</td></tr></tbody></table></div><p class="fine">若有多次 EDU 提升检定，每次检定都需在最新的 EDU 数值基础上进行。 MOV 为战斗相关的衍生属性，由基础属性和年龄修正计算得出。特殊年龄、低属性和房规请咨询 KP。</p></details>
+      <div class="guide-tip"><b>去角色卡填写：</b>幸运值，以及更新年龄修正后的数值。检查使用的角色卡工具是否已经自动执行了修正，注意不要重复应用。</div>
     </article>

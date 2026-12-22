@@ -89,7 +89,7 @@
       </div>
       <div id="guideDicePanel" hidden>
         <p>让骰子决定你的天赋，并从随机结果中寻找角色创作灵感。</p>
-        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。 <span class="fine">(3d6) x 5</span><br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。 <span class="fine">(2d6 + 6) x 5</span></p>
+        <p><b>STR、CON、DEX、APP、POW：</b>掷三个六面骰，相加再乘以 5。 <span class="fine">(3D6) x 5</span><br><b>SIZ、INT、EDU：</b>掷两个六面骰，相加、再加 6、乘以 5。 <span class="fine">(2D6 + 6) x 5</span></p>
         <button id="guideRollAttributes" type="button" class="primary">掷一组属性</button><div id="guideDiceValues" class="guide-dice-grid" aria-live="polite"></div>
         <p class="fine">默认情况下，每项属性单独掷骰，结果不可重掷、不可互换。经KP同意，也可能获得重掷机会，或先掷出八个数值再自由分配。</p>
       </div>
@@ -101,25 +101,28 @@
       </div>
       <div class="guide-tip"><b>去角色卡填写：</b>选择合适的规则输入八项基础属性，进入下一步进行年龄修正。固定数组（指南当前页）与标准职业 / 兴趣点分配（指南10 - 12页）的组合需得到 KP 认可；完整 / 快速车卡法的技能分配规则不同。</div>
     </article>
-    <article class="guide-slide" data-chapter="填写基础数据" data-short="年龄修正：通常只做一次检定" hidden>
-      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">年龄修正：通常只做一次检定</h2>
-      <p class="guide-lead">标准七版中，20–39 岁的调查员车卡时有一次 EDU 提升机会。不需要修改其他基本属性。</p>
-      <div class="guide-example"><div class="guide-small">示范 · 角色 EDU 60</div><div class="guide-steps-mini"><div><b>1</b><span>掷 1D100</span></div><div><b>2</b><span>结果大于 60 才成功</span></div><div><b>3</b><span>成功则加 1D10，最高 99</span></div></div><p>例如掷出 74，再掷 6，EDU 就由 60 变成 66。如果掷出 42，保持 60。</p></div>
-      <details class="guide-detail"><summary>如果角色不是 20–39 岁呢？</summary><p>15–19 岁：STR 与 SIZ 合计扣 5（自行分配），EDU 另扣 5；幸运掷两次取较高的一次。</p><div class="skill-scroll"><table><thead><tr><th>年龄</th><th>STR/CON/DEX 合计减值</th><th>APP</th><th>EDU 提升次数</th><th>MOV 减值</th></tr></thead><tbody><tr><td>40–49</td><td>5</td><td>−5</td><td>2</td><td>1</td></tr><tr><td>50–59</td><td>10</td><td>−10</td><td>3</td><td>2</td></tr><tr><td>60–69</td><td>20</td><td>−15</td><td>4</td><td>3</td></tr><tr><td>70–79</td><td>40</td><td>−20</td><td>4</td><td>4</td></tr><tr><td>80–89</td><td>80</td><td>−25</td><td>4</td><td>5</td></tr></tbody></table></div><p class="fine">每次 EDU 提升以当时的 EDU 为准。特殊年龄、低属性和房规请咨询 KP。</p></details>
-      <div class="guide-tip"><b>去角色卡填写：</b>完成年龄相关的调整后，才计算职业点、衍生属性等。如果角色卡工具已经执行了修正，不要重复应用。</div>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="幸运和年龄修正" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">幸运</h2>
+      <p class="guide-lead">幸运（LUCK）由 3D6 × 5 决定。掷一次幸运骰，记录调查员的初始幸运值。</p>
+      <div class="guide-example"><p>掷三个六面骰，将结果相加后乘以 5。15–19 岁的调查员掷两次，取较高结果。</p><button id="guideLuckRoll" type="button" class="secondary">掷一次幸运</button> <strong id="guideLuckResult" aria-live="polite"></strong></div>
+      <h2>年龄修正</h2>
+      <p class="guide-lead">标准七版中，20–39 岁的调查员车卡时有一次 EDU 提升机会。无需修改其他基本属性。</p>
+      <div class="guide-example"><div class="guide-small">示范 · 角色 EDU 60</div><div class="guide-steps-mini"><div><b>第一步</b><span>掷 1D100</span></div><div><b>第二步</b><span>结果大于 60 则成功</span></div><div><b>第三步</b><span>成功则在原有基础上加 1D10，最高 99</span></div></div><p>例如掷出 74，再掷出 6，EDU 就由 60 变成 66。如果掷出 42，则保持 60。</p></div>
+      <details class="guide-detail"><summary>如果角色不是 20–39 岁呢？</summary><p>15–19 岁：STR 与 SIZ 合计扣 5（自行分配），EDU 扣 5；幸运掷两次取较高的一次。</p><div class="skill-scroll"><table><thead><tr><th>年龄</th><th>STR/CON/DEX 合计减值</th><th>APP</th><th>EDU 提升检定次数</th><th>MOV 减值</th></tr></thead><tbody><tr><td>40–49</td><td>5</td><td>−5</td><td>2</td><td>1</td></tr><tr><td>50–59</td><td>10</td><td>−10</td><td>3</td><td>2</td></tr><tr><td>60–69</td><td>20</td><td>−15</td><td>4</td><td>3</td></tr><tr><td>70–79</td><td>40</td><td>−20</td><td>4</td><td>4</td></tr><tr><td>80–89</td><td>80</td><td>−25</td><td>4</td><td>5</td></tr></tbody></table></div><p class="fine">若有多次 EDU 提升检定，每次检定都需在最新的 EDU 数值基础上进行。 MOV 为战斗相关的衍生属性，由基础属性和年龄修正计算得出。特殊年龄、低属性和房规请咨询 KP。</p></details>
+      <div class="guide-tip"><b>去角色卡填写：</b>幸运值，以及更新年龄修正后的数值。检查使用的角色卡工具是否已经自动执行了修正，注意不要重复应用。</div>
     </article>
-    <article class="guide-slide" data-chapter="填写基础数据" data-short="计算 HP、SAN、MP 和幸运" hidden>
-      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">计算 HP、SAN、MP 和幸运</h2>
-      <p class="guide-lead">角色卡通常会自动计算这些数据。第一次只需要知道它们代表什么，并核对初始值。</p>
-      <div class="guide-stat-table"><div><b>HP · 生命值</b><span>（CON + SIZ）÷ 10，向下取整</span></div><div><b>SAN · 理智</b><span>初始值 = POW；最大值 = 99 − 克苏鲁神话</span></div><div><b>MP · 魔法值</b><span>POW ÷ 5，向下取整</span></div><div><b>LUCK · 幸运</b><span>3D6 × 5（15–19 岁按前页规则）</span></div></div>
-      <div class="guide-example"><p>例如 CON 60、SIZ 50、POW 60，初始 HP = 11、SAN = 60、MP = 12。通常新调查员的克苏鲁神话为 0，因此最大 SAN = 99。</p><button id="guideLuckRoll" type="button" class="secondary">掷一次幸运</button> <strong id="guideLuckResult" aria-live="polite"></strong></div>
-      <details class="guide-detail"><summary>其他几个数值有什么用？</summary><p>DB（伤害加值）和 Build（体格）由 STR + SIZ 查表；MOV（移动率）通常由 STR、DEX 和 SIZ 比较后再做年龄修正；闪避基础 = DEX 的一半，母语基础 = EDU。角色卡能自动计算时直接核对，不必手算。</p></details>
-      <div class="guide-tip">幸运、HP、SAN 在跑团时可能变化；现在填写的只是起始状态。半值和五分之一值按向下取整计算，通常无需手动填。</div>
+    <article class="guide-slide" data-chapter="填写基础数据" data-short="计算 HP、SAN 和 MP" hidden>
+      <div class="guide-chapter">填写基础数据</div><h2 tabindex="-1">计算 HP、SAN 和 MP</h2>
+      <p class="guide-lead">角色卡通常会自动计算这些数据。知道它们代表什么，并核对初始值。</p>
+      <div class="guide-stat-table"><div><b>HP · 生命值</b><span>（CON + SIZ）÷ 10，向下取整</span></div><div><b>SAN · 理智</b><span>初始值 = POW；最大值 = 99 − 克苏鲁神话</span></div><div><b>MP · 魔法值</b><span>POW ÷ 5，向下取整</span></div></div>
+      <div class="guide-example"><p>例如 CON 60、SIZ 50、POW 60，初始 HP = 11、SAN = 60、MP = 12。通常新调查员的克苏鲁神话为 0，因此最大 SAN = 99。</p></div>
+      <details class="guide-detail"><summary>其他几个数值有什么用？</summary><p>DB（伤害加值）和 Build（体格）由 STR + SIZ 查表决定；MOV（移动率）通常由 STR、DEX 和 SIZ 三项属性共同决定，并受年龄修正影响；闪避基础 = DEX ÷ 2，母语基础 = EDU。角色卡通常会自动计算，如需手动计算，请自行查询具体规则。</p></details>
+      <div class="guide-tip">HP、SAN、MP和幸运值在跑团时可能变化；现在填写的只是起始状态。半值和五分之一值按向下取整计算，通常无需手动填写。</div>
     </article>
-    <article class="guide-slide" data-chapter="分配技能" data-short="先理解技能数值" hidden>
-      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">先理解技能数值</h2>
-      <p class="guide-lead">技能是你的角色学过、做过的事情。普通检定中，数值越高，成功的机会通常越大。</p>
-      <div class="guide-example"><div class="guide-small">侦查 60 的普通检定</div><div class="guide-check-bar"><span class="good-range">01–60 成功</span><span class="fail-range">61–100 失败</span></div><p>KP 要求掷 1D100。普通成功需要掷出不高于 60 的结果。困难成功阈值为 30，极难成功阈值为 12。</p><button type="button" id="guideRollSkill" class="secondary">试掷一次 D100</button><p id="guideSkillResult" class="guide-practice-reply" aria-live="polite" hidden></p></div>
+    <article class="guide-slide" data-chapter="分配技能" data-short="理解技能数值" hidden>
+      <div class="guide-chapter">分配技能</div><h2 tabindex="-1">理解技能数值</h2>
+      <p class="guide-lead">技能是你的角色学过、做过的事情。普通检定中，数值越高，成功的机会通常越大。以下为标准规则，技能检定相关的房规很多，具体请和KP确认。</p>
+      <div class="guide-example"><div class="guide-small">侦查 60 的普通检定</div><div class="guide-check-bar"><span class="critical-range">01 大成功</span><span class="good-range">02–60 成功</span><span class="fail-range">61–99 失败</span><span class="fumble-range">100 大失败</span></div><p>KP 要求掷 1D100。普通成功需要掷出不高于 60 的结果。困难成功阈值为 30（半值），极难成功阈值为 12（五分之一值）。</p><p>七版标准规则中，掷出 01 为大成功；本次检定的成功上限低于 50 时，掷出 96–100 为大失败，否则只有 100 是大失败。这个例子中，当 KP 要求困难或极难成功时，成功上限分别为 30 和 12，因此掷出 96–100 都是大失败。</p><button type="button" id="guideRollSkill" class="secondary">试掷一次 D100</button><p id="guideSkillResult" class="guide-practice-reply" aria-live="polite" hidden></p></div>
       <div class="guide-tip">不用每次做动作都掷骰。KP 认为结果不确定、需要检定时才掷。失败也可能让故事产生新变化，不代表玩家做错了。</div>
       <details class="guide-detail"><summary>那为什么技能都已经有数字？</summary><p>基础值代表普通人未特意训练时具有的能力。例如侦查的基础值常为 25。你分配的职业点与兴趣点会叠加在基础值上，不是从零开始。</p></details>
     </article>
