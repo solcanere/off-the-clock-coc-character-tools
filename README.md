@@ -42,21 +42,21 @@ Windows 可用 `py -m http.server 8000`；也可用 VS Code 的 Live Server。�
 
 | 文件 | 标题 |
 | --- | --- |
-| 01-intro.html | 第一次跑团，你需要做什么？ |
-| 02-ask-kp.html | 先问 KP，再车卡 |
+| 01-intro.html | 第一次跑团，需要做什么？ |
+| 02-ask-kp.html | 为特定模组车卡时，请先询问 KP |
 | 03-occupations.html | 选一个容易开始的职业 |
 | 04-motivation.html | 让角色有一个行动理由 |
 | 05-attributes.html | 认识八项基础属性 |
 | 06-attribute-generation.html | 选择一种属性生成方式 |
-| 07-age.html | 年龄修正 |
-| 08-derived-stats.html | 计算 HP、SAN、MP 和幸运 |
-| 09-skill-basics.html | 先理解技能数值 |
+| 07-luck-and-age.html | 幸运和年龄修正 |
+| 08-derived-stats.html | 计算 HP、SAN 和 MP |
+| 09-skill-basics.html | 理解技能数值 |
 | 10-occupation-budget.html | 确定职业技能和预算 |
 | 11-occupation-points.html | 把职业点用在真正需要的地方 |
 | 12-interest-points.html | 用兴趣点补足角色 |
-| 13-credit-and-items.html | 信用评级与随身物品 |
-| 14-background.html | 背景栏目只写几句话 |
-| 15-checklist.html | 最后检查，准备开始跑团 |
+| 13-items.html | 随身物品 |
+| 14-background.html | 细化角色，补充背景栏 |
+| 15-export.html | 最后检查，准备开始跑团 |
 
 ### 修改 HTML 后重新生成
 

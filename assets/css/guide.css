@@ -63,9 +63,6 @@
 .good-range{flex:1;background:#b2d0a6;color:#203b2d}
 .fail-range{flex:1;background:#5d4439;color:#f1d2b5}
 .fumble-range{flex:0 0 auto;background:#b9584d;color:#fff0e9}
-.guide-checklist{display:grid;gap:12px;margin:18px 0}
-.guide-checklist label{display:flex;gap:10px;align-items:flex-start;background:#102021;padding:10px 12px;border-radius:6px;border:1px solid var(--line)}
-.guide-checklist input{accent-color:var(--accent);margin:6px 0 0;width:16px;height:16px;flex:none}
 .guide-finish{margin-top:12px}
 .guide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0}
 .guide-nav .primary{margin-top:0}
